@@ -6,7 +6,12 @@ PHONE = "+971 58 203 0515"          # hotline, also the WhatsApp number
 PHONE_HREF = "tel:+971582030515"
 WHATSAPP_NUMBER = "971582030515"
 EMAIL = "maharadipati.ae@gmail.com"
-FACEBOOK = "https://www.facebook.com/profile.php?id=61595465272587"
+# Social accounts shown as round icons in the footer: (name, link, icon)
+SOCIALS = [
+    ("Facebook", "https://www.facebook.com/profile.php?id=61595465272587", "facebook"),
+    ("Instagram", "https://www.instagram.com/travel_maharadipati/", "instagram"),
+    ("TikTok", "https://www.tiktok.com/@travelmaharadiadipati", "tiktok"),
+]
 ADDRESS_HTML = "No: 309, 3rd Floor, Al Khazna Tower<br>(Beside of Nissan Car Showroom)<br>Najda Road, Abu Dhabi, UAE"
 MAP_Q = "Al%20Khazna%20Tower%2C%20Abu%20Dhabi"
 MAP_EMBED = f"https://maps.google.com/maps?q={MAP_Q}&z=16&output=embed"
@@ -31,6 +36,8 @@ ICON = {
     "plane": '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M58 10c-2-2-6-1.5-8.5 1L40 20.5 14 12l-5 5 21 13-9 9.5-8-1.5-4 4 10 5 5 10 4-4-1.5-8L37 35l13 21 5-5-8.5-26 9.5-9.5c2.5-2.5 3-6.5 1-8.5z"/></svg>',
     "facebook": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5H16.7V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21h3.1z"/></svg>',
     "whatsapp": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>',
+    "instagram": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>',
+    "tiktok": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v2.6c-1.4.1-2.6-.3-3.9-1.1v5.8c0 3.7-2.6 6-5.9 6-3.2 0-5.6-2.4-5.6-5.5 0-3.4 2.9-5.9 6.6-5.4v2.8c-1.8-.4-3.8.6-3.8 2.6 0 1.5 1.2 2.7 2.8 2.7 1.7 0 3-1.1 3-3.1V3h2.9z"/></svg>',
     "home": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>',
 }
 
@@ -92,6 +99,13 @@ MY_LABEL_FONT = "https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght
 def whatsapp_href(C):
     """WhatsApp chat with the hotline, opening with a short greeting in this page's language."""
     return f"https://wa.me/{WHATSAPP_NUMBER}?text={urllib.parse.quote(C.T['wa_text'])}"
+
+
+def social_icons(C):
+    return "".join(
+        f'            <a class="social-link social-{icon}" href="{url}" target="_blank" rel="noopener" '
+        f'aria-label="{C.T["social_label"].format(name=name)}" title="{name}">{ICON[icon]}</a>\n'
+        for name, url, icon in SOCIALS)
 
 
 def cover(C, pg, slug, name, icon, cls):
@@ -173,8 +187,9 @@ def footer(C, pg):
         </a>
         <p style="margin-top:20px">{T['footer_blurb']}</p>
         <div class="social">
-          <a class="social-fb" href="{FACEBOOK}" target="_blank" rel="noopener" aria-label="{T['fb_label']}">{ICON['facebook']}</a>
           <span>{T['follow']}</span>
+          <div class="social-icons">
+{social_icons(C)}          </div>
         </div>
         <h4 style="margin-top:28px">{T['quick_links']}</h4>
         <ul class="footer-list">

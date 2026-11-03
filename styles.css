@@ -415,17 +415,21 @@ html[lang="my"] .article-hero h1 { font-size: clamp(1.7rem, 3.8vw, 2.6rem) !impo
 html[lang="my"] .eyebrow, html[lang="my"] .post-meta, html[lang="my"] .site-footer h4 { letter-spacing: .02em; }
 html[lang="my"] .nav-links a, html[lang="my"] .btn { line-height: 1.5; }
 html[lang="my"] .btn { padding-block: 11px; }
-/* Facebook link in the footer: a round gold badge with a purple "f", Facebook blue on hover */
-.social { display: flex; align-items: center; gap: 12px; margin-top: 18px; font-size: .9rem; }
-.social-fb {
+/* Social links in the footer: round gold badges with purple icons, each turning its own brand colour on hover */
+.social { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin-top: 18px; font-size: .9rem; }
+.social-icons { display: flex; gap: 10px; }
+.social-link {
   flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
   background: var(--gold-grad); color: var(--purple-950);
   box-shadow: 0 6px 16px -8px rgba(201, 162, 74, .8);
   transition: transform .2s ease, background .2s ease, color .2s ease;
 }
-.social-fb svg { width: 22px; height: 22px; }
-.site-footer .social-fb:hover { background: #1877f2; color: #fff; transform: translateY(-2px); }
-.social-fb:focus-visible { outline: 2px solid var(--gold-300); outline-offset: 3px; }
+.social-link svg { width: 21px; height: 21px; }
+.site-footer .social-link:hover { color: #fff; transform: translateY(-2px); }
+.site-footer .social-facebook:hover { background: #1877f2; }
+.site-footer .social-instagram:hover { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.site-footer .social-tiktok:hover { background: #000; }
+.social-link:focus-visible { outline: 2px solid var(--gold-300); outline-offset: 3px; }
 /* Hotline label next to the phone number, and WhatsApp green on hover for the WhatsApp line */
 .hotline-tag {
   display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; vertical-align: 1px;
