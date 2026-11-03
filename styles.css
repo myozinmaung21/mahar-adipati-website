@@ -426,3 +426,11 @@ html[lang="my"] .btn { padding-block: 11px; }
 .social-fb svg { width: 22px; height: 22px; }
 .site-footer .social-fb:hover { background: #1877f2; color: #fff; transform: translateY(-2px); }
 .social-fb:focus-visible { outline: 2px solid var(--gold-300); outline-offset: 3px; }
+/* Hotline label next to the phone number, and WhatsApp green on hover for the WhatsApp line */
+.hotline-tag {
+  display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; vertical-align: 1px;
+  font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  background: rgba(241, 217, 160, .14); color: var(--gold-300);
+}
+html[lang="my"] .hotline-tag { letter-spacing: 0; text-transform: none; }
+.site-footer .contact-wa a:hover { color: #25d366; }

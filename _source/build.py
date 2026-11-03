@@ -2,9 +2,9 @@ import sys, pathlib, importlib.util, urllib.parse
 
 OUT = pathlib.Path(sys.argv[1])
 
-PHONE = "+971 XX XXX XXXX"
-PHONE_HREF = "tel:+971XXXXXXXXX"
-WHATSAPP_HREF = "https://wa.me/971XXXXXXXXX"
+PHONE = "+971 58 203 0515"          # hotline, also the WhatsApp number
+PHONE_HREF = "tel:+971582030515"
+WHATSAPP_NUMBER = "971582030515"
 EMAIL = "maharadipati.ae@gmail.com"
 FACEBOOK = "https://www.facebook.com/profile.php?id=61595465272587"
 ADDRESS_HTML = "No: 309, 3rd Floor, Al Khazna Tower<br>(Beside of Nissan Car Showroom)<br>Najda Road, Abu Dhabi, UAE"
@@ -30,6 +30,7 @@ ICON = {
     "tour": '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="24"/><path d="m40.5 23.5-5 12-12 5 5-12z"/><circle cx="32" cy="32" r="1.5"/><path d="M32 4v5M32 55v5M4 32h5M55 32h5"/></svg>',
     "plane": '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M58 10c-2-2-6-1.5-8.5 1L40 20.5 14 12l-5 5 21 13-9 9.5-8-1.5-4 4 10 5 5 10 4-4-1.5-8L37 35l13 21 5-5-8.5-26 9.5-9.5c2.5-2.5 3-6.5 1-8.5z"/></svg>',
     "facebook": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5H16.7V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21h3.1z"/></svg>',
+    "whatsapp": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>',
     "home": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>',
 }
 
@@ -86,6 +87,11 @@ class Page:
 
 MY_FONT = "https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Noto+Serif+Myanmar:wght@500;600;700&display=swap"
 MY_LABEL_FONT = "https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@600&display=swap&text=" + urllib.parse.quote("မြန်မာ")
+
+
+def whatsapp_href(C):
+    """WhatsApp chat with the hotline, opening with a short greeting in this page's language."""
+    return f"https://wa.me/{WHATSAPP_NUMBER}?text={urllib.parse.quote(C.T['wa_text'])}"
 
 
 def cover(C, pg, slug, name, icon, cls):
@@ -180,7 +186,8 @@ def footer(C, pg):
         <h4>{T['visit_office']}</h4>
         <ul class="footer-list">
           <li class="contact-line">{ICON['pin']}<span>{ADDRESS_HTML}</span></li>
-          <li class="contact-line">{ICON['phone']}<a href="{PHONE_HREF}">{PHONE}</a></li>
+          <li class="contact-line">{ICON['phone']}<span><a href="{PHONE_HREF}">{PHONE}</a> <span class="hotline-tag">{T['hotline']}</span></span></li>
+          <li class="contact-line contact-wa">{ICON['whatsapp']}<a href="{whatsapp_href(C)}" target="_blank" rel="noopener">{T['whatsapp']}</a></li>
           <li class="contact-line">{ICON['mail']}<a href="mailto:{EMAIL}">{EMAIL}</a></li>
           <li class="contact-line">{ICON['clock']}<span>{C.HOURS}</span></li>
         </ul>
@@ -214,7 +221,7 @@ def cta(C, title=None, text=None):
           <p>{text or T['cta_text']}</p>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-gold" href="{WHATSAPP_HREF}" target="_blank" rel="noopener">{T['whatsapp']}</a>
+          <a class="btn btn-gold" href="{whatsapp_href(C)}" target="_blank" rel="noopener">{T['whatsapp']}</a>
           <a class="btn btn-ghost" href="{PHONE_HREF}">{T['call']}</a>
         </div>
       </div>

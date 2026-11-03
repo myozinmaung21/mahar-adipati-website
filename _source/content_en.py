@@ -76,6 +76,8 @@ T = dict(
     cta_text="Visit us at Al Khazna Tower or send us a message — we usually reply within the hour.",
     cta_article_title="Need help with {name_lower}?",
     whatsapp="Chat on WhatsApp",
+    wa_text="Hello Mahar Adipati, I'd like to ask about your services.",
+    hotline="Hotline",
     call="Call Us",
     # footer
     footer_blurb="Visas and passport renewal from one friendly desk in Abu Dhabi. Walk in, call or message us — we'll take it from there.",
