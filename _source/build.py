@@ -117,6 +117,41 @@ def cover(C, pg, slug, name, icon, cls):
     return f'<div class="{cls} cover-fallback" role="img" aria-label="{name}">{ICON[icon]}</div>'
 
 
+# Runs in <head>, before anything is drawn: open the page in the visitor's saved language.
+LANG_REDIRECT = """var moving=false;try{if(localStorage.getItem("lang")==="OTHER"){moving=true;location.replace("HREF"+location.hash)}}catch(e){}"""
+
+# Loading screen, once per visit (browser tab session). Shown only when this script runs, so it can never get stuck
+# without JavaScript. The name starts writing once its font is ready (0.8s at most); the screen fades out after the
+# animation when the page has loaded, and after 5 seconds whatever happens.
+SPLASH_JS = """
+    (function(){
+      if(moving)return;
+      try{if(sessionStorage.getItem("splash"))return;sessionStorage.setItem("splash","1")}catch(e){return}
+      var c=document.documentElement.classList,played=false,loaded=false,going=false,done=false;
+      c.add("splash-on");
+      function leave(){if(done)return;done=true;c.add("splash-out");setTimeout(function(){c.remove("splash-on","splash-go","splash-out")},600)}
+      function check(){if(played&&loaded)leave()}
+      function go(){if(going)return;going=true;c.add("splash-go");setTimeout(function(){played=true;check()},2200)}
+      addEventListener("DOMContentLoaded",function(){
+        if(document.fonts&&document.fonts.load)document.fonts.load("700 40px Cinzel").then(go,go);else go();
+        setTimeout(go,800);
+      });
+      addEventListener("load",function(){loaded=true;check()});
+      setTimeout(leave,5000);
+    })();
+  """
+
+
+def splash(C, pg):
+    return f"""  <div class="splash" aria-hidden="true">
+    <img class="splash-logo" src="{pg.root}assets/logo-mark.png" alt="">
+    <div class="splash-name"><span>MAHAR ADIPATI</span></div>
+    <div class="splash-line"></div>
+    <div class="splash-tag">{C.T['splash_tag']}</div>
+  </div>
+"""
+
+
 def head(C, pg, title, desc):
     other = "en" if C.LANG == "my" else "my"
     font = MY_FONT if C.LANG == "my" else MY_LABEL_FONT
@@ -125,7 +160,7 @@ def head(C, pg, title, desc):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>try{{var l=localStorage.getItem("lang");if(l==="{other}")location.replace("{pg.alt_href}"+location.hash)}}catch(e){{}}</script>
+  <script>{LANG_REDIRECT.replace("OTHER", other).replace("HREF", pg.alt_href)}{SPLASH_JS}</script>
   <title>{title}</title>
   <meta name="description" content="{desc}">
   <link rel="alternate" hreflang="en" href="{pg.url('en')}">
@@ -139,7 +174,7 @@ def head(C, pg, title, desc):
   <link rel="stylesheet" href="{pg.root}styles.css">
 </head>
 <body>
-"""
+{splash(C, pg)}"""
 
 
 def lang_switch(C, pg):

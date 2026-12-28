@@ -80,6 +80,7 @@ T = dict(
     hotline="Hotline",
     call="Call Us",
     # footer
+    splash_tag="Your trusted travel partner",
     footer_blurb="Visas and passport renewal from one friendly desk in Abu Dhabi. Walk in, call or message us — we'll take it from there.",
     follow="Follow us",
     social_label="Mahar Adipati on {name} (opens in a new tab)",

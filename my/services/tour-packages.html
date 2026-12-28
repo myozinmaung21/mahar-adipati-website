@@ -3,7 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>try{var l=localStorage.getItem("lang");if(l==="en")location.replace("/services/tour-packages"+location.hash)}catch(e){}</script>
+  <script>var moving=false;try{if(localStorage.getItem("lang")==="en"){moving=true;location.replace("/services/tour-packages"+location.hash)}}catch(e){}
+    (function(){
+      if(moving)return;
+      try{if(sessionStorage.getItem("splash"))return;sessionStorage.setItem("splash","1")}catch(e){return}
+      var c=document.documentElement.classList,played=false,loaded=false,going=false,done=false;
+      c.add("splash-on");
+      function leave(){if(done)return;done=true;c.add("splash-out");setTimeout(function(){c.remove("splash-on","splash-go","splash-out")},600)}
+      function check(){if(played&&loaded)leave()}
+      function go(){if(going)return;going=true;c.add("splash-go");setTimeout(function(){played=true;check()},2200)}
+      addEventListener("DOMContentLoaded",function(){
+        if(document.fonts&&document.fonts.load)document.fonts.load("700 40px Cinzel").then(go,go);else go();
+        setTimeout(go,800);
+      });
+      addEventListener("load",function(){loaded=true;check()});
+      setTimeout(leave,5000);
+    })();
+  </script>
   <title>ခရီးစဉ် ပက်ကေ့ချ်များ | Mahar Adipati Travel Company</title>
   <meta name="description" content="သဲကန္တာရ ဆာဖာရီ၊ ညစာ သင်္ဘောခရီး၊ သီးသန့် Yacht နှင့် လည်ပတ်ရေး ခရီးစဉ်များ။ လုပ်ချင်တာကို ပြောပြပါ — စီစဉ်ပြီး ဘွတ်ကင်လုပ်ပေးပါမည်။">
   <link rel="alternate" hreflang="en" href="https://maharadipati.ae/services/tour-packages">
@@ -17,6 +33,12 @@
   <link rel="stylesheet" href="../../styles.css">
 </head>
 <body>
+  <div class="splash" aria-hidden="true">
+    <img class="splash-logo" src="../../assets/logo-mark.png" alt="">
+    <div class="splash-name"><span>MAHAR ADIPATI</span></div>
+    <div class="splash-line"></div>
+    <div class="splash-tag">သင့်ယုံကြည်ရသော ခရီးသွားလုပ်ဖော်ကိုင်ဖက်</div>
+  </div>
   <header class="site-header solid">
     <div class="container nav">
       <a class="brand" href="/my/" aria-label="Mahar Adipati ပင်မစာမျက်နှာ">

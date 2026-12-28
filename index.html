@@ -3,7 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>try{var l=localStorage.getItem("lang");if(l==="my")location.replace("/my/"+location.hash)}catch(e){}</script>
+  <script>var moving=false;try{if(localStorage.getItem("lang")==="my"){moving=true;location.replace("/my/"+location.hash)}}catch(e){}
+    (function(){
+      if(moving)return;
+      try{if(sessionStorage.getItem("splash"))return;sessionStorage.setItem("splash","1")}catch(e){return}
+      var c=document.documentElement.classList,played=false,loaded=false,going=false,done=false;
+      c.add("splash-on");
+      function leave(){if(done)return;done=true;c.add("splash-out");setTimeout(function(){c.remove("splash-on","splash-go","splash-out")},600)}
+      function check(){if(played&&loaded)leave()}
+      function go(){if(going)return;going=true;c.add("splash-go");setTimeout(function(){played=true;check()},2200)}
+      addEventListener("DOMContentLoaded",function(){
+        if(document.fonts&&document.fonts.load)document.fonts.load("700 40px Cinzel").then(go,go);else go();
+        setTimeout(go,800);
+      });
+      addEventListener("load",function(){loaded=true;check()});
+      setTimeout(leave,5000);
+    })();
+  </script>
   <title>Mahar Adipati | Air Tickets, Visas, Passports, Car Rental & Tours in Abu Dhabi</title>
   <meta name="description" content="Mahar Adipati Travel Company in Abu Dhabi — international air tickets, visa services, passport renewal, car rental and tour packages from one trusted team at Al Khazna Tower, Najda Road.">
   <link rel="alternate" hreflang="en" href="https://maharadipati.ae/">
@@ -17,6 +33,12 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="splash" aria-hidden="true">
+    <img class="splash-logo" src="assets/logo-mark.png" alt="">
+    <div class="splash-name"><span>MAHAR ADIPATI</span></div>
+    <div class="splash-line"></div>
+    <div class="splash-tag">Your trusted travel partner</div>
+  </div>
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="/" aria-label="Mahar Adipati home">

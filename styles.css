@@ -438,3 +438,42 @@ html[lang="my"] .btn { padding-block: 11px; }
 }
 html[lang="my"] .hotline-tag { letter-spacing: 0; text-transform: none; }
 .site-footer .contact-wa a:hover { color: #25d366; }
+
+/* ---------- Loading screen (once per visit; the script is SPLASH_JS in _source/build.py) ---------- */
+.splash { display: none; }
+.splash-on { overflow: hidden; }
+.splash-on .splash {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: clamp(2rem, 4.5vw, 5.4rem);
+  background: #1a0a28 radial-gradient(circle at 50% 42%, #3f2467 0%, #2d1a49 45%, #1a0a28 100%);
+}
+.splash-out .splash { opacity: 0; pointer-events: none; transition: opacity .55s ease; }
+.splash-logo { width: 2.05em; height: 2.05em; animation: splash-float 2.4s ease-in-out infinite; }
+.splash-name { margin-top: .62em; font-family: var(--serif); font-weight: 700; line-height: 1.1; letter-spacing: .06em; white-space: nowrap; }
+.splash-name span {
+  display: block; margin-right: -.06em;
+  background: linear-gradient(180deg, #f3dca4 15%, #c9a45c 85%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  clip-path: inset(0 100% 0 0);
+}
+.splash-line {
+  width: 9.1em; height: max(2px, .045em); margin-top: .62em;
+  background: linear-gradient(90deg, transparent, #e2c27d 18%, #e2c27d 82%, transparent);
+  transform: scaleX(0); transform-origin: left;
+}
+.splash-tag {
+  margin-top: 1.7em; font-size: .36em; font-weight: 500; line-height: 1.4; color: #d9c8ee;
+  letter-spacing: .2em; margin-right: -.2em; text-transform: uppercase; white-space: nowrap;
+}
+:lang(my) .splash-tag { font-size: .42em; line-height: 1.9; margin-top: 1.1em; letter-spacing: 0; margin-right: 0; }
+.splash-go .splash-name span { animation: splash-write 1.05s cubic-bezier(.45, .1, .55, .95) both; }
+.splash-go .splash-line { animation: splash-fill 1s cubic-bezier(.3, .5, .4, 1) .45s both; }
+@keyframes splash-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes splash-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes splash-float { 50% { transform: translateY(-10%); } }
+@media (prefers-reduced-motion: reduce) {
+  .splash-logo, .splash-go .splash-name span, .splash-go .splash-line { animation: none; }
+  .splash-name span { clip-path: none; }
+  .splash-line { transform: none; }
+}
